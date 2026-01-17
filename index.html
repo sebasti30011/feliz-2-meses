@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta de Amor 💌</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  z-index: 2;
+}
+
+button {
+  padding: 16px 34px;
+  font-size: 18px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#contador {
+  margin-top: 18px;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(0,0,0,0.25);
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.carta {
+  display: none;
+  max-width: 520px;
+  background: white;
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  animation: aparecer 1.2s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.carta p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: #333;
+}
+
+.firma {
+  margin-top: 22px;
+  font-weight: bold;
+  color: #ff4d6d;
+}
+
+/* 💗 Corazones */
+.heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 20px;
+  opacity: 0.8;
+  animation: floatUp linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) scale(0.9); opacity: 0.9; }
+  to { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <button id="abrirBtn" disabled>Abrir carta 💌</button>
+  <div id="contador"></div>
+
+  <div class="carta" id="carta">
+    <p id="texto"></p>
+    <p class="firma">Felices 2 meses, mi amor 💗</p>
+  </div>
+</div>
+
+<!-- 🎵 AUDIO EMBEBIDO (REEMPLAZAR) -->
+<audio id="musica">
+  <source src="data:audio/mp3;base64,
+AQUI_VA_TU_AUDIO_EN_BASE64
+" type="audio/mp3">
+</audio>
+
+<script>
+const boton = document.getElementById("abrirBtn");
+const carta = document.getElementById("carta");
+const texto = document.getElementById("texto");
+const musica = document.getElementById("musica");
+const contador = document.getElementById("contador");
+
+const mensaje = `
+ns cómo explicar lo mucho que significas para mí en tan poco tiempo.
+En solo dos meses lograste hacerte parte de mis días, de mis pensamientos
+y de mi corazón, como si siempre hubieras estado ahí.
+
+Gracias por cada risa sincera, cada mensaje que alegra mis días y cada
+momento compartido que guardo con cariño.
+
+Quiero seguir sumando momentos contigo, cuidándonos y eligiéndonos.
+`;
+
+const desbloqueoUTC = new Date(Date.UTC(
+  new Date().getUTCFullYear(),
+  new Date().getUTCMonth(),
+  17,
+  5, 0, 0
+));
+
+function actualizar() {
+  const diff = desbloqueoUTC - new Date();
+  if (diff <= 0) {
+    contador.textContent = "Ya puedes abrir tu carta 💗";
+    boton.disabled = false;
+    return;
+  }
+  const h = Math.floor(diff / 36e5);
+  const m = Math.floor(diff / 6e4 % 60);
+  const s = Math.floor(diff / 1e3 % 60);
+  contador.textContent = `Se abre en ${h}h ${m}m ${s}s`;
+}
+setInterval(actualizar, 1000); actualizar();
+
+setInterval(() => crearCorazon(12,20), 900);
+
+function crearCorazon(min,max){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(min+Math.random()*max)+"px";
+  h.style.animationDuration=(8+Math.random()*6)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),15000);
+}
+
+boton.onclick=()=>{
+  boton.style.display="none";
+  contador.style.display="none";
+  carta.style.display="block";
+  musica.play();
+
+  let i=0;
+  const t=setInterval(()=>{
+    texto.textContent+=mensaje.charAt(i++);
+    if(i>=mensaje.length) clearInterval(t);
+  },35);
+
+  for(let i=0;i<20;i++){
+    setTimeout(()=>crearCorazon(24,30),i*120);
+  }
+};
+</script>
+
+</body>
+</html>
